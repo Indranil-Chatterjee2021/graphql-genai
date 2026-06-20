@@ -1,0 +1,84 @@
+.popup-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup {
+  /*background-image: linear-gradient(15deg, #13547a 0%, #80d0c7 100%);*/
+  /* color: white; */
+  background-color: #151B54;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  max-width: 700px;
+  /* Slightly wider for better readability */
+  width: 90%;
+  /* Ensure responsiveness */
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: none;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.close-btn:hover {
+  opacity: 0.7;
+}
+
+h2,
+h3 {
+  margin-bottom: 12px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  color: #ecf0f1;
+}
+
+p {
+  color: #f39c12
+    /* #604944 */
+  ;
+  font-size: 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin: 8px 0;
+  color: #f39c12;
+  font-size: 16px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+em {
+  /* color: #8B0000; */
+  font-weight: bold;
+  font-style: italic;
+}
+
+.highlight-text {
+  color: #f39c12;
+  /* font-weight: bold; */
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13.5px;
+}

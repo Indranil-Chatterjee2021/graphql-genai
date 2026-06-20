@@ -1,0 +1,62 @@
+scalar DateTime
+
+input RangeIntQueryInput {
+  gte: Int
+  lte: Int
+  eq: Int
+}
+
+input RangeDateQueryInput {
+  gte: DateTime
+  lte: DateTime
+  eq: DateTime
+}
+
+input CustomerQueryInput {
+  age: RangeIntQueryInput
+  satisfaction: RangeIntQueryInput
+  email: String
+}
+
+input ItemQueryInput {
+  name: String
+  price: RangeIntQueryInput
+  quantity: RangeIntQueryInput
+  tags: String
+}
+
+type Query {
+  sales(
+  id: Int
+  saleDate: RangeDateQueryInput
+  storeLocation: String
+  customer: CustomerQueryInput
+  items: ItemQueryInput
+  couponUsed: Boolean
+  purchaseMethod: String
+  ): [Sale!]
+}
+
+type Sale {
+  id: Int!
+  saleDate: String!
+  storeLocation: String!
+  couponUsed: Boolean!
+  purchaseMethod: String!
+  items: [Item!]!
+  customer: Customer!
+}
+
+type Item {
+  name: String!
+  price: Float!
+  quantity: Int!
+  tags: [String!]!
+}
+
+type Customer {
+  gender: String!
+  age: Int!
+  email: String!
+  satisfaction: Int!
+}

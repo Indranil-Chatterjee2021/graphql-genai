@@ -1,0 +1,80 @@
+input ReviewerDetailsInput {
+  reviewerEmail: String
+  reviewerAge: RangeQueryInput
+}
+
+input ReviewInput {
+  reviewerName: String
+  reviewerDetails: ReviewerDetailsInput
+}
+
+input RangeQueryInput {
+  gte: Int
+  lte: Int
+  eq: Int
+}
+
+type Query {
+  products(
+  id: ID
+  title: String
+  tags: String
+  price: RangeQueryInput
+  category: String
+  brand: String
+  stock: RangeQueryInput
+  reviews: ReviewInput
+  ): [Product!]!
+}
+
+type Product {
+  id: ID!
+  title: String!
+  description: String!
+  category: String!
+  price: Float!
+  discountPercentage: Float!
+  rating: Float!
+  stock: Int!
+  tags: [String!]!
+  brand: String!
+  sku: String!
+  weight: Float!
+  dimensions: Dimensions!
+  warrantyInformation: String!
+  shippingInformation: String!
+  availabilityStatus: String!
+  reviews: [Review!]!
+  returnPolicy: String!
+  minimumOrderQuantity: Int!
+  meta: Meta!
+  images: [String!]!
+  thumbnail: String!
+}
+
+type Dimensions {
+  width: Float!
+  height: Float!
+  depth: Float!
+}
+
+type Review {
+  rating: Int!
+  comment: String!
+  date: String!
+  reviewerName: String!
+  languages: String
+  reviewerDetails: ReviewerDetails!
+}
+
+type ReviewerDetails {
+  reviewerEmail: String!
+  reviewerAge: Int!
+}
+
+type Meta {
+  createdAt: String!
+  updatedAt: String!
+  barcode: String!
+  qrCode: String!
+}

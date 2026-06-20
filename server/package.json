@@ -1,0 +1,42 @@
+{
+  "name": "server",
+  "description": "Node.js backend server handling GraphQL schemas, utilities, and core RAG (Retrieval-Augmented Generation) logic.",
+  "version": "1.0.0",
+  "private": true,
+  "license": "ISC",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "convertSecsNanos": "ts-node convertSecsNanos.ts",
+    "createIndexes": "ts-node createIndexes.ts",
+    "start-server": "nodemon",
+    "test": "ts-node ./src/testClient.ts"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.12.0",
+    "@apollo/utils.sortast": "^3.0.0",
+    "@langchain/community": "^0.3.41",
+    "@langchain/core": "^0.3.49",
+    "@langchain/google-genai": "^0.2.5",
+    "@langchain/openai": "^0.5.7",
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "graphql": "^16.10.0",
+    "graphql-parse-resolve-info": "^4.13.0",
+    "langchain": "^0.3.24",
+    "mongodb": "^6.16.0",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@types/body-parser": "^1.19.5",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/mongodb": "^4.0.6",
+    "@types/node": "^22.15.2",
+    "nodemon": "^3.1.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  }
+}

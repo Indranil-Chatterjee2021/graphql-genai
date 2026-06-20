@@ -1,0 +1,24 @@
+{
+  "name": "graphql-rag",
+  "description": "Monorepo workspace orchestrator to concurrently manage, build, and run the GraphQL-RAG client and server applications.",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Indranil Chatterjee",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=client && npm run build --workspace=server",
+    "clean-build": "rm -rf client/node_modules server/node_modules node_modules package-lock.json && npm install && npm run build",
+    "concurrent-run": "concurrently --kill-others \"npm run start-client --workspace=client\" \"npm run start-server --workspace=server\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "rimraf": "^5.0.10"
+  },
+  "overrides": {
+    "glob": "^11.0.0",
+    "better-sqlite3": "11.8.0"
+  }
+}

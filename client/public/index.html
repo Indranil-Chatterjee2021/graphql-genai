@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="%PUBLIC_URL%/graphql.png" type="image/png" />
+  <title>GraphQL Genai Playground</title>
+  <script>
+    function blinkTitle() {
+      const originalTitle = "✨ GraphQL Genai Playground ✨";
+      const blinkingState = "✨ GraphQL MongoDB Playground ✨";
+      let isOriginal = true;
+
+      setInterval(() => {
+        document.title = isOriginal ? originalTitle : blinkingState;
+        isOriginal = !isOriginal;
+      }, 500);
+    }
+
+    window.onload = blinkTitle;
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+</body>
+
+</html>

@@ -1,0 +1,6 @@
+{
+  "watch": ["src", "utils"],
+  "ext": "ts, js, json, graphql",
+  "ignore": ["node_modules", "dist"],
+  "exec": "NODE_OPTIONS='--no-deprecation' ts-node ./src/server.ts"
+  }
